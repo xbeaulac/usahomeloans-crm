@@ -1,5 +1,7 @@
 # usahl-portal
 
+> **Note**: The commit history for this repository has been omitted for security reasons.
+
 ## Developer Platform
 
 The following GITLAB repository contains the Generic Dev Container.
