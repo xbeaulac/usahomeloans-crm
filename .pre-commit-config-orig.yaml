@@ -1,0 +1,52 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v2.3.0
+    hooks:
+      - id: end-of-file-fixer # ensures that a file is either empty, or ends with one newline.
+      - id: trailing-whitespace # trims trailing whitespace.
+      - id: requirements-txt-fixer # sorts entries in requirements.txt.
+        language_version: python3.9 # lang version matches lambda runtime version
+
+    # requires docker to be installed on host | formats shell scripts
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.5.1-1
+    hooks:
+      - id: shfmt-docker
+
+  # formats JSON/TS/JS + more
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v2.7.1
+    hooks:
+      - id: prettier
+
+    # sorts & organizes python imports
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.10.1
+    hooks:
+      - id: isort
+        language_version: python3.9 # lang version matches lambda runtime version
+
+  # formats python
+  - repo: https://github.com/psf/black
+    rev: 22.6.0
+    hooks:
+      - id: black
+        language_version: python3.9 # lang version matches lambda runtime version
+
+  # lints python
+  - repo: https://gitlab.com/pycqa/flake8
+    rev: 4.0.1
+    hooks:
+      - id: flake8
+        exclude: ^(venv/|node_modules/|auto_tests/)
+        language_version: python3.9 # lang version matches lambda runtime version
+# =====
+# usage - https://pre-commit.com/index.html#usage
+# more hooks - https://pre-commit.com/hooks.html
+# language_version matches the runtime we use for python lambdas
+# additional data on git hooks - https://verdantfox.com/blog/view/how-to-use-git-pre-commit-hooks-the-hard-way-and-the-easy-way
+# =========================================================================================================
+# if setting up on new repo || if adding new hooks
+# ===================================
+# follow install from top level readMe
+# run pre-commit run --all-files && commit changes | we do this to get everything up to defined standards in project

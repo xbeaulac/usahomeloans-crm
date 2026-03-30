@@ -1,0 +1,255 @@
+#graph {
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+
+  .controls {
+    position: absolute;
+    display: inline-block;
+    top: 0;
+    right: 0;
+    height: 50px;
+    width: 100px;
+    background: transparent;
+    color: white;
+
+    .zoom-in,
+    .zoom-out {
+      display: inline-block;
+      width: 45px;
+      height: 45px;
+      border: 2px solid grey;
+      text-align: center;
+      vertical-align: middle;
+      background-color: rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+      margin-right: 5px;
+
+      span {
+        padding-top: 8px;
+        text-align: center;
+        vertical-align: middle;
+      }
+    }
+  }
+
+  svg {
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg id='hexagons' fill='%23DDD' fill-opacity='0.4' fill-rule='nonzero'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: #000;
+    border: 1px solid black;
+
+    #arrowhead {
+      fill-opacity: 1;
+      stroke-opacity: 1;
+      fill: black;
+      stroke-width: 1;
+      stroke: black;
+    }
+
+    .label {
+      text-anchor: middle;
+      alignment-baseline: middle;
+    }
+
+    text {
+      text-selection: none;
+      cursor: pointer;
+      fill: black;
+      font-family: Roboto, "Helvetica Neue", sans-serif;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    line,
+    path {
+      stroke: #888;
+      stroke-width: 4;
+      pointer-events: visibleStroke;
+      marker-end: url("#arrowhead");
+    }
+
+    rect {
+      cursor: pointer;
+      fill: white;
+      stroke: black;
+      stroke-width: 2px;
+    }
+
+    .taskStateUnknown {
+      fill: #aaa;
+      stroke-dasharray: 10, 3;
+    }
+
+    .taskStateSuccess {
+      fill: #98ff98;
+    }
+
+    .taskStateCurrent {
+      fill: #9393ff;
+    }
+
+    .taskStateCancelled {
+      fill: #dedede;
+    }
+
+    .taskStart,
+    .taskEnd {
+      fill: #ffff63;
+      stroke-dasharray: none;
+    }
+
+    line.colorBlack,
+    path.colorBlack {
+      stroke: #000;
+    }
+
+    line.colorWhite,
+    path.colorWhite {
+      stroke: #fff;
+    }
+
+    line.colorGrey,
+    path.colorGrey {
+      stroke: #777;
+    }
+
+    line.colorRed,
+    path.colorRed {
+      stroke: #f00;
+    }
+
+    line.colorGreen,
+    path.colorGreen {
+      stroke: #009d00;
+    }
+
+    line.colorBlue,
+    path.colorBlue {
+      stroke: #00f;
+    }
+
+    line.colorLtBlue,
+    path.colorLtBlue {
+      stroke: #8e8eff;
+    }
+
+    line.colorYellow,
+    path.colorYellow {
+      stroke: #ff0;
+    }
+
+    line.colorOrange,
+    path.colorOrange {
+      stroke: #ff8d00;
+    }
+
+    line.colorPurple,
+    path.colorPurple {
+      stroke: #ff00ff;
+    }
+
+    text.colorBlack {
+      fill: #000;
+    }
+
+    text.colorWhite {
+      fill: #fff;
+    }
+
+    text.colorGrey {
+      fill: #777;
+    }
+
+    text.colorRed {
+      fill: #f00;
+    }
+
+    text.colorGreen {
+      fill: #009d00;
+    }
+
+    text.colorBlue {
+      fill: #00f;
+    }
+
+    text.colorYellow {
+      fill: #ff0;
+    }
+
+    text.colorOrange {
+      fill: #ff8d00;
+    }
+
+    text.colorPurple {
+      fill: #ff00ff;
+    }
+  }
+}
+
+path.connector {
+  fill: none;
+}
+
+.text-shadow-1x {
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-2x {
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.red {
+  color: red;
+}
+
+.green {
+  color: #009d00;
+}
+
+.colorBlack {
+  color: #000;
+}
+
+.colorWhite {
+  color: #fff;
+}
+
+.colorGrey {
+  color: #777;
+}
+
+.colorRed {
+  color: #f00;
+}
+
+.colorGreen {
+  color: #009d00;
+}
+
+.colorBlue {
+  color: #00f;
+}
+
+.colorLtBlue {
+  color: #8e8eff;
+}
+
+.colorYellow {
+  color: #ff0;
+}
+
+.colorOrange {
+  color: #ff8d00;
+}
+
+.colorPurple {
+  color: #ff00ff;
+}

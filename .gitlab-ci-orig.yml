@@ -1,0 +1,149 @@
+
+stages:
+  - preview
+  - deploy
+  - test
+  - accept
+  - rollback
+  - destroy
+
+# set up builder --------------------------------------------------------------
+.builder:
+  image: registry.gitlab.com/vgh-code/finance/finance-portal/pipeline-builder:0.0.2
+  tags:
+    - aws
+    - nonprod
+    - us-east-1
+    - xl
+
+# environment definitions -----------------------------------------------------
+
+variables:
+  GIT_HASH: $CI_COMMIT_SHORT_SHA
+  GIT_BRANCH: $CI_COMMIT_BRANCH
+  GIT_SLUG: $CI_COMMIT_REF_SLUG
+
+# Root job
+.environment-base:
+
+  before_script:
+    # Get the Pulumi Config Passphrase before we set AWS credentials for the cross-account role because the credentials are in this devops account
+    # This has to be done before assuming cross account creds
+    - export PULUMI_CONFIG_PASSPHRASE=$(aws secretsmanager get-secret-value --secret-id cicd-bot-pulumi-config-passphrase --region ${AWS_REGION} | jq -r '.SecretString' | jq -r '."cicd-bot-pulumi-config-passphrase"')
+    # Get some AWS credentials by assuming a cross-account role
+    - export CREDS=$( aws sts assume-role --role-arn ${DEPLOYMENT_ROLE} --role-session-name AWSCLI-Session )
+    - export AWS_ACCESS_KEY_ID=$(echo $CREDS | jq -r ".Credentials.AccessKeyId" )
+    - export AWS_SECRET_ACCESS_KEY=$( echo $CREDS | jq -r ".Credentials.SecretAccessKey" )
+    - export AWS_SESSION_TOKEN=$( echo $CREDS | jq -r ".Credentials.SessionToken" )
+    - export AWS_SECURITY_TOKEN=$( echo $CREDS | jq -r ".Credentials.SessionToken" )
+
+.node-cache:
+  cache:
+    - key: $CI_COMMIT_REF_SLUG-node-cache
+      paths:
+        - iac/frontend/node_modules
+        - iac/frontend/$YARN_CACHE
+      policy: pull
+
+.python-cache:
+  cache:
+    - key: $CI_COMMIT_REF_SLUG-py-deps
+      paths:
+        - auto_tests/.cache/pip
+        - auto_tests/venv
+      policy: pull
+
+
+# -----------------------------------------------------------------------------
+# Stage definitions (maps pipeline stages to makefile targets) 
+
+.preview-stage:
+  extends: 
+    - .builder
+    - .environment-base
+    - .node-cache
+  stage: preview
+  script:
+    - make login pulumi-preview
+  artifacts:
+    when: on_success
+    paths:
+      - iac/Pulumi.*.yaml
+
+.deploy-stage:
+  extends: 
+    - .builder
+    - .environment-base
+    - .node-cache
+  stage: deploy
+  variables:
+    ACTIVE_PROFILES: "use-route53,test_oauth"
+  script:
+    - make build up-deploy
+    - SLACK_MESSAGE="Deployment Completed - $CI_JOB_STATUS" make notify-slack
+  artifacts:
+    when: on_success
+    paths:
+      - iac/Pulumi.*.yaml
+
+.test-stage:
+  extends: 
+    - .builder
+    - .environment-base
+    - .python-cache
+  stage: test
+  variables:
+    ACTIVE_PROFILES: "use-route53,test_oauth"
+  script:
+    - ARGS="-k test_rest_authorizer -k test_cloudfront -k test_get_invoice" make test
+    - SLACK_MESSAGE="Testing Completed - $CI_JOB_STATUS" make notify-Slack
+  artifacts:
+    expose_as: 'Test Results'
+    expire_in: 1 week
+    paths:
+      - auto_tests/test_report/
+
+.destroy-stage:
+  extends: 
+    - .builder
+    - .environment-base
+    - .node-cache
+    - .python-cache
+  stage: destroy
+  script:
+    - make preclean up-refresh down-deploy down-stack
+    - SLACK_MESSAGE="Deployment Dropped - $CI_JOB_STATUS" make notify-slack
+
+.accept-stage:
+  extends: 
+    - .builder
+    - .environment-base
+  stage: accept
+  script:
+    - make switch-alias
+    - SLACK_MESSAGE="Deployment Accepted - $CI_JOB_STATUS" make notify-slack
+
+.rollback-stage:
+  extends: 
+    - .builder
+    - .environment-base
+  stage: rollback
+  script:
+    - make switch-alias
+    - SLACK_MESSAGE="Deployment Rolled back - $CI_JOB_STATUS" make notify-slack
+
+# -----------------------------------------------------------------------------
+# Environment Pipelines
+#   Maps branch name to environment
+#   Establish job dependencies
+#   Additional configuration (like triggers and artifacts)
+include:
+  # release pipelines
+  - local: pipelines/feature.yml
+#  - local: pipelines/epic.yml
+  - local: pipelines/release.yml
+  - local: pipelines/production.yml
+  # utiltity pipelines
+  - local: pipelines/preview.yml
+  - local: pipelines/builder.yml
+

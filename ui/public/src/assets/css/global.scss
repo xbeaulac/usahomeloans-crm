@@ -1,0 +1,116 @@
+// COLORS
+$color-primary-light25: hsla(155, 73%, 35%, 0.25);
+$color-primary-light: hsla(155, 73%, 45%, 1);
+$color-primary: hsla(155, 78%, 32%, 1);
+$color-primary-dark: hsla(155, 91%, 22%, 1);
+
+$color-ui-grey01: hsl(155, 78%, 9%);
+$color-ui-grey01-15: hsl(155, 78%, 9%, 15%);
+$color-ui-grey01-hover: hsla(155, 80%, 14%, 1);
+$color-ui-grey02: hsla(155, 12%, 35%, 1);
+$color-ui-grey03: hsla(155, 12%, 64%, 1);
+$color-ui-grey04: hsl(155, 10%, 88%);
+$color-ui-grey05: hsla(155, 10%, 96%, 1);
+$color-ui-white: hsla(0, 0%, 100%, 1);
+
+$color-error: hsl(0, 78%, 50%);
+$color-error-hover: hsl(0, 78%, 40%);
+$color-link: hsl(210, 78%, 50%);
+
+// TEXT VARIABLES
+$heebo: "Heebo", Helvetica, sans-serif;
+$bitter-serif: "Bitter", serif;
+$bitter: $heebo;
+
+// FONT SIZE VARIABLES
+$t: 0.4rem; // All values below only apply if $t = 0.4rem
+$t3: $t * 3; //1.2rem
+$t4: $t * 4; //1.6rem
+$t5: $t * 5; //2rem
+$t6: $t * 6; //2.4rem
+$t7: $t * 7; //2.8rem
+$t8: $t * 8; //3.2rem
+$t10: $t * 10; //4rem
+$t12: $t * 12; //4.8rem
+$t14: $t * 14; //5.6rem
+$t16: $t * 16; //6.4rem
+$t20: $t * 20; //8rem
+
+// SPACING VARIABLES
+$s: 0.4rem; // All values below only apply if $s = 0.4rem
+$s2: $s * 2; //0.8rem
+$s3: $s * 3; //1.2rem
+$s4: $s * 4; //1.6rem
+$s5: $s * 5; //2rem
+$s6: $s * 6; //2.4rem
+$s8: $s * 8; //3.2rem
+$s10: $s * 10; //4rem
+$s12: $s * 12; //4.8rem
+$s16: $s * 16; //6.4rem
+$s20: $s * 20; //8rem
+$s24: $s * 24; //9.6rem
+$s28: $s * 28; //11.2rem
+
+// BORDER RADIUS SETTING
+$radius: 0.6rem;
+
+// BORDER SETTING (EXCLUDING COLOR)
+$border: 0.13rem solid;
+
+// SHADOW VARIABLES (EXCLUDING COLOR)
+$shadow-lg: 0 0.6rem 1.2rem 0.4rem $color-ui-grey01-15;
+$shadow-md: 0 0.4rem 0.4rem;
+$shadow-sm: 0 0.1rem 0.4rem;
+$shadow-text: 0 0.6rem 1.6rem;
+$shadow-button: inset 0 0 0 0.2rem;
+
+// MOTION SETTINGS
+$transition: all 200ms;
+$scale-active: 0.98;
+
+// HEIGHT SETTINGS
+$input-btn-height: $s12;
+$navbar-height: $s16;
+
+// LOADER
+.loader {
+  height: 5rem;
+  width: 5rem;
+  position: absolute;
+  stroke: gray;
+  fill: gray;
+  z-index: 100;
+}
+
+.main-loader {
+  height: 10rem;
+  width: 10rem;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.http-loader {
+  left: 2px;
+  top: 2px;
+  height: 2rem;
+  width: 2rem;
+}
+
+// POPPERS
+.popper {
+  --popper-theme-background-color: var(--ui-bg-primary);
+  --popper-theme-background-color-hover: var(--ui-bg-primary);
+  --popper-theme-text-color: var(--ui-content1);
+  --popper-theme-border-width: 0;
+  --popper-theme-border-style: solid;
+  --popper-theme-border-color: var(--ui-border);
+  --popper-theme-border-radius: var(--radius);
+  --popper-theme-padding: var(--s3);
+  --popper-theme-box-shadow: var(--shadow3);
+}
+
+.popper {
+  cursor: default;
+  margin: var(--s4);
+}

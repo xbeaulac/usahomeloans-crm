@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig-base.json",
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "bin",
+    "paths": {
+      "@shared": ["../iac-shared/src/index.ts"]
+    }
+  },
+  "include": ["./**/*.ts", "../iac-shared/src/**/*.ts"],
+  "exclude": ["**/node_modules/**"]
+}

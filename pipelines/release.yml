@@ -1,0 +1,50 @@
+.release-config:
+  only:
+    refs:
+      - /^release\/[0-9](\.[0-9]*)*$/
+  # environment configuration
+  variables:
+    BUILD_TYPE: release
+    ENVIRONMENT: dev
+    PULUMI_BACKEND_URL: s3://vgh-ea-shared-svc-dev-iac-state-us-east-1/global-iac/
+    # aws configuration
+    AWS_ACCOUNT_ID: 868062141830
+    AWS_REGION: us-east-1
+    DEPLOYMENT_ROLE: arn:aws:iam::${AWS_ACCOUNT_ID}:role/cicdDeploy
+    HOSTED_ZONE_NAME: dev.ea.vistajet.com
+    # auth0 configuration
+    AUTH0_DOMAIN: https://auth0.dev.ea.vistajet.com
+    # application configuration
+    ACTIVE_PROFILES: "use-route53"
+    SAFEGUARDS: "off"
+
+# pipeline stages for this environment
+
+test-release:
+  extends:
+    - .release-config
+    - .test-stage
+
+deploy-release:
+  when: on_success
+  extends:
+    - .deploy-stage
+    - .release-config
+  needs:
+    - job: test-release
+
+destroy-release:
+  extends:
+    - .destroy-stage
+    - .release-config
+  needs:
+    - job: deploy-release
+  when: manual
+
+cleanup-release:
+  extends:
+    - .destroy-stage
+    - .release-config
+  needs:
+    - deploy-release
+  when: on_failure

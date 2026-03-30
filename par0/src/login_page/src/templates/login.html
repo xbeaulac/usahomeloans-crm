@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<form action="{{ login_url }}" method="post">
+  <p>Please login</p>
+  <div class="form-outline mb-4">
+    <input type="text"
+           class="form-control"
+           id="username"
+           name="username"
+           placeholder="Enter Username"
+           value="{{ username }}">
+    <label class="form-label" for="username">Username</label>
+  </div>
+
+  <div class="form-outline mb-4">
+    <input type="password"
+           class="form-control"
+           id="password"
+           name="password"
+           placeholder="Password"
+           value="{{ password }}">
+    <label class="form-label" for="password">Password</label>
+  </div>
+  <div class="text-center pt-1 mb-5 pb-1">
+    <button class="btn btn-primary btn-block fa-lg mb-3 shadow-lg"
+            type="submit" id="submitBtn">Login
+    </button>
+  </div>
+</form>
+<script type="text/javascript">
+  $('#username').focus().on('keydown', function(event) {
+    if (event.which === 13) {
+      event.stopPropagation();
+      $('#password').focus();
+      return false;
+    }
+  });
+
+  $('#submitBtn').on('click', function() {
+    setTimeout(() => $(this).prop('disabled', true));
+    $('.lds-spinner').removeClass('hidden');
+  });
+</script>
+{% endblock content %}

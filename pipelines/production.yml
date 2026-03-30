@@ -1,0 +1,115 @@
+# -----------------------------------------------------------------------------
+# Production deployments
+.production-config:
+  rules:
+    - if: $CI_COMMIT_TAG != null && $CI_COMMIT_TAG =~ /^version:.*$/i
+  variables:
+    BUILD_TYPE: production
+    ENVIRONMENT: prod
+    LOGGING_LEVEL: INFO
+    PULUMI_BACKEND_URL: s3://vgh-ea-shared-svc-prod-iac-state-us-east-1/global-iac/
+    AUTH0_DOMAIN: https://auth0.prod.ea.vistajet.com
+    # points to vgh-ea-shared-svc-prod
+    AWS_ACCOUNT_ID: 649919363653
+    HOSTED_ZONE_NAME: prod.ea.vistajet.com
+    HOSTED_ZONE_ID: Z06842682R359Y007UH8R
+    DEPLOYMENT_ROLE: "arn:aws:iam::${AWS_ACCOUNT_ID}:role/cicdDeploy"
+    ACTIVE_PROFILES: use-route53
+    # TODO do we want domain name to be set to this?
+    # domain name set to default since not set shared.makefile line 65
+    # TODO how is APP_VERSION set in shared.makefile | if stack not defined && env var not set then wont be defined?
+
+# if tests don't pass then don't deploy
+test-production:
+  extends:
+    - .production-config
+    - .test-stage
+
+deploy-production-a:
+  variables:
+    TARGET: proda
+  extends:
+    - .deploy-stage
+    - .production-config
+  needs:
+    - job: test-production
+  when: manual
+
+accept-production-a:
+  variables:
+    ALIAS: op-prod
+    TARGET: op-proda
+  extends:
+    - .accept-stage
+    - .production-config
+  after_script:
+    - git tag -a $RELEASE_VERSION -m $RELEASE_COMMENT
+    - git push origin --tags
+  needs:
+    - deploy-production-a
+  when: manual
+
+rollback-production-a:
+  variables:
+    ALIAS: op-prod
+    TARGET: op-prodb
+  extends:
+    - .rollback-stage
+    - .production-config
+  needs:
+    - accept-production-a
+  when: manual
+
+destroy-production-b:
+  variables:
+    APP_VERSION: prodb
+    STAGE: prodb.prod
+  extends:
+    - .destroy-stage
+    - .production-config
+  needs:
+    - accept-production-a
+  when: manual
+
+deploy-production-b:
+  variables:
+    TARGET: prodb
+  extends:
+    - .deploy-stage
+    - .production-config
+  needs:
+    - job: test-production
+  when: manual
+
+accept-production-b:
+  variables:
+    ALIAS: op-prod
+    TARGET: op-prodb
+  extends:
+    - .accept-stage
+    - .production-config
+  needs:
+    - deploy-production-b
+  when: manual
+
+rollback-production-b:
+  variables:
+    ALIAS: op-prod
+    TARGET: op-proda
+  extends:
+    - .rollback-stage
+    - .production-config
+  needs:
+    - accept-production-b
+  when: manual
+
+destroy-production-a:
+  variables:
+    APP_VERSION: proda
+    STAGE: proda.prod
+  extends:
+    - .destroy-stage
+    - .production-config
+  needs:
+    - accept-production-b
+  when: manual

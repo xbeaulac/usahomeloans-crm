@@ -1,0 +1,56 @@
+// FORMS
+
+:root {
+  // FORM VARIABLES
+  --radius: 0.8rem;
+  --border: 0.1rem solid;
+}
+
+// FORM CLASSES
+.input-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+// STANDARD HEIGHTS
+.height-large {
+  height: 5.2rem;
+}
+
+.height-medium {
+  height: 4rem;
+}
+
+.height-small {
+  height: 2.8rem;
+}
+
+// ACTIVE & FOCUS-VISIBLE
+input:active:enabled,
+input:focus-visible:enabled,
+select:active:enabled,
+select:focus-visible:enabled {
+  outline: none;
+  border: var(--border) var(--primary-base);
+  box-shadow: var(--primary-focus);
+}
+
+// ERROR & SUCCESS
+.error,
+input:active:enabled.error,
+input:focus-visible:enabled.error,
+select:active:enabled.error,
+select:focus-visible:enabled.error {
+  border: var(--border) var(--red-base);
+  box-shadow: var(--red-focus);
+}
+
+.success,
+input:active:enabled.success,
+input:focus-visible:enabled.success,
+select:active:enabled.success,
+select:focus-visible:enabled.success {
+  border: var(--border) var(--green-base);
+  box-shadow: var(--green-focus);
+}

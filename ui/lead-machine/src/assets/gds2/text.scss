@@ -1,0 +1,6 @@
+@layer components {
+  .badge {
+    @apply h-fit w-fit inline-flex items-center justify-center gap-1 p-1 border border-solid rounded-md text-xs leading-none;
+  }
+}
+

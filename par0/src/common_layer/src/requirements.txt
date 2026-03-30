@@ -1,0 +1,14 @@
+bcrypt
+boto3
+cffi
+cryptography
+Image
+jwcrypto
+pyjwt[crypto]
+pyotp
+qrcode[pil]
+simplejson
+requests
+aws-lambda-powertools[all]
+python-jose[cryptography]
+Jinja2

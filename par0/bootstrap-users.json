@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Chad Beaulac",
+    "email": "chad.beaulac@inclinevillagetech.com",
+    "id": "e15f0ac5-e0ee-21c3-0743-b51d05b515cf",
+    "password": "JDJiJDE0JGw0TW1QSzFDcjJjOTZSWk80QlF6Z2VKMmFIUE1QS0hNY2JQM0liM2h3NXhGdjg4RGp2ek5t",
+    "roles": [
+      "eng-admin"
+    ]
+  },
+  {
+    "name": "Xander Beaulac",
+    "email": "xander.beaulac@inclinevillagetech.com",
+    "id": "584ee9ce-a421-3f15-0179-4cabee435576",
+    "password": "JDJiJDE0JHNEWFdveFF0djM3c1dtOTVtWDd4bHUzV2FQQnoxc01qbW8wbFNxdjJteGV3Q0JQLkFleVBx",
+    "roles": [
+      "eng-admin"
+    ]
+  },
+  {
+    "name": "Paul Robello",
+    "email": "probello@gmail.com",
+    "id": "4b881e11-925f-d15b-d4ea-8ed6b86dcf55",
+    "password": "JDJiJDE0JGo5Tjk5WVJEcUp3aDI4YkpqWVdYMHV6WHREUENQUmpYZTdJOXBWdFlNWTlITm51YUw0cGph",
+    "roles": [
+      "eng-admin"
+    ]
+  },
+  {
+    "name": "John Klein",
+    "email": "jklein@myresourcepro.com",
+    "id": "a876d94c-527f-dbef-a0f5-7abe081fd252",
+    "password": "JDJiJDE0JDZIbUFvUFpPTUpGNC80b1FPOGE3T3VqN0g5dXAwQUgvazJvdXg4OS5uYVBad0g0MGQuWWxP",
+    "roles": [
+      "lenp-admin"
+    ]
+  },
+  {
+    "name": "Sean Tate",
+    "email": "SeanTate@afncorp.com",
+    "id": "a601ef4d-d86e-85c6-7431-0c5380cfc4a2",
+    "password": "JDJiJDE0JGUzSEpvbWlxa3ZqVHkvVHFpeFhPMHVKckpNYzF6N0lCT3JrdjFBUUFPemJ2cU1SSmRsZEVh",
+    "roles": [
+      "lenp-admin"
+    ]
+  },
+  {
+    "name": "Dan Weimer",
+    "email": "weimer@gmail.com",
+    "id": "f0a9044e-4c03-e726-0afc-903bb60e19c1",
+    "password": "JDJiJDE0JExRWGxoSHNuZVNVcDhYdEV2Lk8zRi4uZm1lZXFJNWc3SjE3UHJpQVJ3dkEzQ0N0cHF5S0dH",
+    "roles": [
+      "eng-admin"
+    ]
+  }
+]

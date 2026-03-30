@@ -1,0 +1,39 @@
+.main-config:
+  only:
+    refs:
+      - /^main*$/
+  variables:
+    BUILD_TYPE: main
+    ENVIRONMENT: dev
+    PULUMI_BACKEND_URL: s3://vgh-ea-shared-svc-dev-iac-state-us-east-1/global-iac/
+    AWS_ACCOUNT_ID: 868062141830
+    AWS_REGION: us-east-1
+    DEPLOYMENT_ROLE: arn:aws:iam::${AWS_ACCOUNT_ID}:role/cicdDeploy
+    HOSTED_ZONE_NAME: dev.ea.vistajet.com
+    AUTH0_DOMAIN: https://auth0.dev.ea.vistajet.com
+    ACTIVE_PROFILES: "use-route53"
+    DOMAIN_NAME: op
+    SAFEGUARDS: "off"
+
+# if tests don't pass then don't deploy
+test-main:
+  extends:
+    - .main-config
+    - .test-stage
+
+deploy-main:
+  when: on_success
+  extends:
+    - .deploy-stage
+    - .main-config
+  needs:
+    - job: test-main
+
+destroy-main:
+  when: manual
+  allow_failure: true
+  extends:
+    - .destroy-stage
+    - .main-config
+  needs:
+    - job: deploy-main

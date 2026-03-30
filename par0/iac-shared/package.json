@@ -1,0 +1,18 @@
+{
+  "name": "monnet-shared",
+  "_moduleAliases": {
+    "@shared": "../iac-shared/src"
+  },
+  "devDependencies": {
+    "@types/node": "^18",
+    "typescript": "^4.9.5"
+  },
+  "dependencies": {
+    "@aws-sdk/client-cloudfront": "^3.287.0",
+    "@aws-sdk/credential-providers": "^3.287.0",
+    "@pulumi/aws": "^5.30.1",
+    "@pulumi/awsx": "^1.0.2",
+    "@pulumi/pulumi": "^3.57.1",
+    "module-alias": "^2.2.2"
+  }
+}

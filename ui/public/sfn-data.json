@@ -1,0 +1,367 @@
+{
+  "sm": null,
+  "fn_desc": {
+    "stateMachineArn": "arn:aws:states:us-east-1:000000000000:stateMachine:finportal-paul-local-invoice-state-machine-87c7d22",
+    "name": "finportal-paul-local-invoice-state-machine-87c7d22",
+    "status": "ACTIVE",
+    "definition": {
+      "Comment": "Invoice processing workflow",
+      "StartAt": "ValidateInvoice",
+      "States": {
+        "ValidateInvoice": {
+          "Type": "Task",
+          "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+          "Parameters": {
+            "FunctionName": "arn:aws:lambda:us-east-1:000000000000:function:finportal-paul-local-validate-new-invoice-de09d04",
+            "Payload": {
+              "Input.$": "$",
+              "Token.$": "$$.Task.Token"
+            }
+          },
+          "Next": "ApproveInvoice"
+        },
+        "ApproveInvoice": {
+          "Type": "Task",
+          "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+          "Parameters": {
+            "FunctionName": "arn:aws:lambda:us-east-1:000000000000:function:finportal-paul-local-auto-approve-invoice-36561ae",
+            "Payload": {
+              "Input.$": "$",
+              "Token.$": "$$.Task.Token"
+            }
+          },
+          "Next": "ApproveChoiceState"
+        },
+        "ApproveChoiceState": {
+          "Type": "Choice",
+          "Choices": [
+            {
+              "And": [
+                {
+                  "Variable": "$.status",
+                  "IsPresent": true
+                },
+                {
+                  "Variable": "$.status",
+                  "StringEquals": "needs-review"
+                }
+              ],
+              "Next": "ValidateInvoice"
+            }
+          ],
+          "Default": "SendToAP"
+        },
+        "SendToAP": {
+          "Type": "Wait",
+          "Seconds": 7,
+          "Next": "SentToAP"
+        },
+        "SentToAP": {
+          "Type": "Task",
+          "Resource": "arn:aws:lambda:us-east-1:000000000000:function:finportal-paul-local-sent-to-ap-invoice-eb36c2f",
+          "Next": "DoneProcessing"
+        },
+        "DoneProcessing": {
+          "Type": "Succeed"
+        }
+      }
+    },
+    "roleArn": "arn:aws:iam::000000000000:role/finportal-paul-local-step-function-role-5455b33",
+    "type": "STANDARD",
+    "creationDate": "2022-06-06 19:05:15.949000+00:00"
+  },
+  "exec_desc": {
+    "executionArn": "arn:aws:states:us-east-1:000000000000:execution:finportal-paul-local-invoice-state-machine-87c7d22:inv_8990a937-G4WDT9",
+    "stateMachineArn": "arn:aws:states:us-east-1:000000000000:stateMachine:finportal-paul-local-invoice-state-machine-87c7d22",
+    "name": "inv_8990a937-G4WDT9",
+    "status": "RUNNING",
+    "startDate": "2022-06-06 19:06:54.947000+00:00",
+    "input": {
+      "id": "inv_8990a937",
+      "rk": "inv_2022-04-16T19:06:49.129613"
+    }
+  },
+  "exec_history": [
+    [
+      {
+        "timestamp": "2022-06-06 20:22:23.526000+00:00",
+        "type": "LambdaFunctionStarted",
+        "id": 20,
+        "previousEventId": 19
+      },
+      {
+        "timestamp": "2022-06-06 20:22:23.526000+00:00",
+        "type": "LambdaFunctionScheduled",
+        "id": 19,
+        "previousEventId": 18,
+        "lambdaFunctionScheduledEventDetails": {
+          "resource": "arn:aws:lambda:us-east-1:000000000000:function:finportal-paul-local-sent-to-ap-invoice-eb36c2f",
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:23.519000+00:00",
+        "type": "TaskStateEntered",
+        "id": 18,
+        "previousEventId": 17,
+        "stateEnteredEventDetails": {
+          "name": "SentToAP",
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:23.519000+00:00",
+        "type": "WaitStateExited",
+        "id": 17,
+        "previousEventId": 16,
+        "stateExitedEventDetails": {
+          "name": "SendToAP",
+          "output": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:16.518000+00:00",
+        "type": "WaitStateEntered",
+        "id": 16,
+        "previousEventId": 15,
+        "stateEnteredEventDetails": {
+          "name": "SendToAP",
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:16.517000+00:00",
+        "type": "ChoiceStateExited",
+        "id": 15,
+        "previousEventId": 14,
+        "stateExitedEventDetails": {
+          "name": "ApproveChoiceState",
+          "output": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:16.505000+00:00",
+        "type": "ChoiceStateEntered",
+        "id": 14,
+        "previousEventId": 13,
+        "stateEnteredEventDetails": {
+          "name": "ApproveChoiceState",
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:16.504000+00:00",
+        "type": "TaskStateExited",
+        "id": 13,
+        "previousEventId": 12,
+        "stateExitedEventDetails": {
+          "name": "ApproveInvoice",
+          "output": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:16.504000+00:00",
+        "type": "TaskSucceeded",
+        "id": 12,
+        "previousEventId": 11,
+        "taskSucceededEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken",
+          "output": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:07.698000+00:00",
+        "type": "TaskSubmitted",
+        "id": 11,
+        "previousEventId": 10,
+        "taskSubmittedEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken",
+          "output": {
+            "StatusCode": 200,
+            "FunctionError": null,
+            "LogResult": "",
+            "Payload": {
+              "id": "inv_8990a937",
+              "rk": "inv_2022-04-16T19:06:49.129613"
+            },
+            "ExecutedVersion": "$LATEST"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:06.381000+00:00",
+        "type": "TaskStarted",
+        "id": 10,
+        "previousEventId": 9,
+        "taskStartedEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken"
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:06.381000+00:00",
+        "type": "TaskScheduled",
+        "id": 9,
+        "previousEventId": 8,
+        "taskScheduledEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken",
+          "region": "us-east-1",
+          "parameters": {
+            "FunctionName": "arn:aws:lambda:us-east-1:000000000000:function:finportal-paul-local-auto-approve-invoice-36561ae",
+            "Payload": {
+              "Input": {
+                "id": "inv_8990a937",
+                "rk": "inv_2022-04-16T19:06:49.129613"
+              },
+              "Token": "8c70d383-e80c-4a3e-b23d-5ca5dfad9259"
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:06.378000+00:00",
+        "type": "TaskStateEntered",
+        "id": 8,
+        "previousEventId": 7,
+        "stateEnteredEventDetails": {
+          "name": "ApproveInvoice",
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:06.373000+00:00",
+        "type": "TaskStateExited",
+        "id": 7,
+        "previousEventId": 6,
+        "stateExitedEventDetails": {
+          "name": "ValidateInvoice",
+          "output": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 20:22:06.372000+00:00",
+        "type": "TaskSucceeded",
+        "id": 6,
+        "previousEventId": 5,
+        "taskSucceededEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken",
+          "output": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 19:06:55.198000+00:00",
+        "type": "TaskSubmitted",
+        "id": 5,
+        "previousEventId": 4,
+        "taskSubmittedEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken",
+          "output": {
+            "StatusCode": 200,
+            "FunctionError": null,
+            "LogResult": "",
+            "Payload": {
+              "id": "inv_8990a937",
+              "rk": "inv_2022-04-16T19:06:49.129613"
+            },
+            "ExecutedVersion": "$LATEST"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 19:06:54.952000+00:00",
+        "type": "TaskStarted",
+        "id": 4,
+        "previousEventId": 3,
+        "taskStartedEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken"
+        }
+      },
+      {
+        "timestamp": "2022-06-06 19:06:54.952000+00:00",
+        "type": "TaskScheduled",
+        "id": 3,
+        "previousEventId": 2,
+        "taskScheduledEventDetails": {
+          "resourceType": "lambda",
+          "resource": "invoke.waitForTaskToken",
+          "region": "us-east-1",
+          "parameters": {
+            "FunctionName": "arn:aws:lambda:us-east-1:000000000000:function:finportal-paul-local-validate-new-invoice-de09d04",
+            "Payload": {
+              "Input": {
+                "id": "inv_8990a937",
+                "rk": "inv_2022-04-16T19:06:49.129613"
+              },
+              "Token": "b1f6f7b7-1164-49ac-9c9a-34bb5c4e8333"
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 19:06:54.950000+00:00",
+        "type": "TaskStateEntered",
+        "id": 2,
+        "previousEventId": 0,
+        "stateEnteredEventDetails": {
+          "name": "ValidateInvoice",
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          }
+        }
+      },
+      {
+        "timestamp": "2022-06-06 19:06:54.950000+00:00",
+        "type": "ExecutionStarted",
+        "id": 1,
+        "previousEventId": 0,
+        "executionStartedEventDetails": {
+          "input": {
+            "id": "inv_8990a937",
+            "rk": "inv_2022-04-16T19:06:49.129613"
+          },
+          "roleArn": "arn:aws:iam::000000000000:role/finportal-paul-local-step-function-role-5455b33"
+        }
+      }
+    ]
+  ]
+}

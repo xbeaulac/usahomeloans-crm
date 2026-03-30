@@ -1,0 +1,62 @@
+{
+  "Comment": "Invoice processing workflow",
+  "StartAt": "ValidateInvoice",
+  "States": {
+    "ValidateInvoice": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-1:868062141830:function:finportal-ea-shared-svc-dev-validate-new-invoice-b7daa62",
+        "Payload": {
+          "Input.$": "$",
+          "Token.$": "$$.Task.Token"
+        }
+      },
+      "Next": "ApproveInvoice"
+    },
+    "ApproveInvoice": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke.waitForTaskToken",
+      "Parameters": {
+        "FunctionName": "arn:aws:lambda:us-east-1:868062141830:function:finportal-ea-shared-svc-dev-auto-approve-invoice-8a95c95",
+        "Payload": {
+          "Input.$": "$",
+          "Token.$": "$$.Task.Token"
+        }
+      },
+      "Next": "ApproveChoiceState"
+    },
+    "ApproveChoiceState": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "And": [
+            {
+              "Variable": "$.status",
+              "IsPresent": true
+            },
+            {
+              "Variable": "$.status",
+              "StringEquals": "needs-review"
+            }
+          ],
+          "Next": "ValidateInvoice"
+        }
+      ],
+      "Default": "SendToAP"
+    },
+    "SendToAP": {
+      "Type": "Wait",
+      "Seconds": 7,
+      "Next": "SentToAP"
+    },
+    "SentToAP": {
+      "Type": "Task",
+      "Resource": "arn:aws:lambda:us-east-1:868062141830:function:finportal-ea-shared-svc-dev-sent-to-ap-invoice-5259772",
+      "Next": "DoneProcessing"
+    },
+    "DoneProcessing": {
+      "Type": "Succeed"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+<!--TEST CODE for  https://gitlab.com/vgh-code/finance/finance-portal/-/issues/70  REMOVE AFTER FISINSH-->
+<!DOCTYPE html>
+<html>
+  <body>
+    <h1>My First Heading</h1>
+    <p>My first paragraph.</p>
+    <div id="app"></div>
+    <input type="file" id="fu" multiple="true" />
+
+    <br />
+    <br />
+    <br />
+
+    <button type="button" id="btn">Upload</button>
+
+    <script type="application/javascript">
+      // Write Javascript code!
+      const appDiv = document.getElementById("app");
+      appDiv.innerHTML = `<h1>JS Starter</h1>`;
+
+      const s3_data = _S3_DATA_;
+
+      function uploadProgress(event) {
+        console.log("uploadProgress", event);
+      }
+
+      function uploadFailed(event) {
+        console.error("uploadFailed", event);
+      }
+
+      function uploadComplete(event) {
+        console.log("uploadComplete", event);
+      }
+
+      function uploadCanceled(event) {
+        console.warn("uploadCanceled", event);
+      }
+
+      function startUpload() {
+        const upladInput = document.getElementById("fu");
+
+        const file = upladInput.files[0];
+        const fd = new FormData();
+
+        fd.append("key", `${s3_data.fields.key}/` + file.name);
+        fd.append("acl", "public-read");
+        //fd.append('Content-Type', file.type);
+        fd.append("AWSAccessKeyId", s3_data.fields.AWSAccessKeyId);
+        fd.append("policy", s3_data.fields.policy);
+        fd.append("signature", s3_data.fields.signature);
+
+        fd.append("file", file);
+
+        var xhr = new XMLHttpRequest();
+
+        xhr.upload.addEventListener("progress", uploadProgress, false);
+        xhr.addEventListener("load", uploadComplete, false);
+        xhr.addEventListener("error", uploadFailed, false);
+        xhr.addEventListener("abort", uploadCanceled, false);
+
+        xhr.open("POST", s3_data.url, true); //MUST BE LAST LINE BEFORE YOU SEND
+
+        xhr.send(fd);
+      }
+
+      document.getElementById("btn").addEventListener("click", startUpload);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+              <form action="{{ login_url }}" method="post">
+                <div class="form-outline mb-4">
+                  <input type="text"
+                         class="form-control"
+                         id="mfa_code"
+                         name="mfa_code"
+                         placeholder="Enter MFA code"
+                         value="">
+                  <label class="form-label" for="mfa_code">MFA Code</label>
+                </div>
+                <div class="text-center pt-1 mb-5 pb-1">
+                  <button class="btn btn-primary btn-block fa-lg mb-3 shadow-lg"
+                          type="submit" id="submitBtn">Verify
+                  </button>
+                </div>
+              </form>
+<script type="text/javascript">
+  $("#mfa_code").focus();
+  $("#submitBtn").on('click', function() {
+    setTimeout(()=>$(this).prop('disabled', true));
+    $(".lds-spinner").removeClass('hidden');
+  })
+</script>
+{% endblock content %}

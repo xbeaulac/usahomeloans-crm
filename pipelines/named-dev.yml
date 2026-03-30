@@ -1,0 +1,50 @@
+# -----------------------------------------------------------------------------
+# Production deployments
+.named-config:
+  only:
+    refs:
+      - /^op\-[0-9]+\-dev$/
+  # environment configuration
+  variables:
+    BUILD_TYPE: named
+    ENVIRONMENT: dev
+    PULUMI_BACKEND_URL: s3://vgh-ea-shared-svc-dev-iac-state-us-east-1/global-iac/
+    # aws configuration
+    AWS_ACCOUNT_ID: 868062141830
+    AWS_REGION: us-east-1
+    DEPLOYMENT_ROLE: arn:aws:iam::${AWS_ACCOUNT_ID}:role/cicdDeploy
+    HOSTED_ZONE_NAME: dev.ea.vistajet.com
+    # auth0 configuration
+    AUTH0_DOMAIN: https://auth0.dev.ea.vistajet.com
+    # application configuration
+    ACTIVE_PROFILES: "use-route53"
+    SAFEGUARDS: "off"
+    # domain name is set in shared.makefile to GIT_BRANCH
+
+test-named:
+  extends:
+    - .named-config
+    - .test-stage
+  when: manual
+
+deploy-named:
+  extends:
+    - .deploy-stage
+    - .named-config
+  when: manual
+
+destroy-named:
+  extends:
+    - .destroy-stage
+    - .named-config
+  needs:
+    - deploy-named
+  when: manual
+
+cleanup-named:
+  extends:
+    - .destroy-stage
+    - .named-config
+  needs:
+    - deploy-named
+  when: on_failure

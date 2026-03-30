@@ -1,0 +1,12 @@
+@forward "button";
+@forward "colors";
+@forward "form";
+@forward "global";
+@forward "input";
+@forward "select";
+@forward "toggle";
+
+// TAILWIND
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

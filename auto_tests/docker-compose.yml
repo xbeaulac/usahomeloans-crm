@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+
+  database:
+    image: "postgres:14" # use latest official postgres version
+    networks:
+      devnet:
+    command: [ "postgres", "-c", "log_statement=all" ]
+    ports:
+      - "5432:5432"
+    env_file:
+      - ../db/db.env # configure postgres
+    volumes:
+      - ${HOST_PROJECT_PATH-.}/../easor/db:/usr/local/db
+      - ${HOST_PROJECT_PATH-.}/db/1-bpdb-setup.sh:/docker-entrypoint-initdb.d/1-bpdb-setup.sh
+      - database-data:/var/lib/postgresql/data/ # persist data even if container shuts down
+
+networks:
+  devnet:
+    name: ${DEVNET_NAME-devnet}
+    external: true
+
+volumes:
+  database-data: # named volumes can be managed easier using docker-compose
